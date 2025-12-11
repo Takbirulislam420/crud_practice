@@ -128,44 +128,38 @@ class _AudioPlayerCardState extends State<AudioPlayerCard> {
                 _format(_position),
                 style: TextStyle(color: Colors.grey.shade700),
               ),
+              StreamBuilder<PlayerState>(
+                stream: _player.playerStateStream,
+                builder: (context, snapshot) {
+                  final playing = snapshot.data?.playing ?? false;
+
+                  return GestureDetector(
+                    onTap: () {
+                      playing ? _player.pause() : _player.play();
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: const Color(0xff7ab279),
+                          width: 2,
+                        ),
+                      ),
+                      child: Icon(
+                        playing ? Icons.pause : Icons.play_arrow,
+                        size: 28,
+                        color: const Color(0xff7ab279),
+                      ),
+                    ),
+                  );
+                },
+              ),
               Text(
                 _format(_duration),
                 style: TextStyle(color: Colors.grey.shade700),
               ),
             ],
-          ),
-
-          const SizedBox(height: 10),
-
-          // Play Pause button
-          Center(
-            child: StreamBuilder<PlayerState>(
-              stream: _player.playerStateStream,
-              builder: (context, snapshot) {
-                final playing = snapshot.data?.playing ?? false;
-
-                return GestureDetector(
-                  onTap: () {
-                    playing ? _player.pause() : _player.play();
-                  },
-                  child: Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: const Color(0xff7ab279),
-                        width: 2,
-                      ),
-                    ),
-                    child: Icon(
-                      playing ? Icons.pause : Icons.play_arrow,
-                      size: 28,
-                      color: const Color(0xff7ab279),
-                    ),
-                  ),
-                );
-              },
-            ),
           ),
         ],
       ),
